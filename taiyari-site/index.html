@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Optional: Google Search Console verification for this site, e.g.
+  <meta name="google-site-verification" content="YOUR-CODE" /> -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gujarat Police Taiyari — LRD &amp; PSI Preparation App</title>
+  <meta name="description" content="Gujarat Police Taiyari: free app for Lokrakshak (LRD) and PSI recruitment preparation — 12-week running plan, run timer, previous papers with official answers, mock tests, diet plan and daily timetable. Gujarati &amp; English." />
+  <meta property="og:title" content="Gujarat Police Taiyari — LRD &amp; PSI Preparation" />
+  <meta property="og:description" content="Running plan, previous papers, mock tests, diet plan and daily timetable for Gujarat Police recruitment." />
+  <meta property="og:image" content="feature.png" />
+  <link rel="icon" href="icon.png" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0D2B5E;
+      --light:   #1E4A8F;
+      --gold:    #D4AF37;
+      --gold-lt: #F2D675;
+    }
+
+    body { font-family: 'Hind Vadodara', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f6fa; }
+
+    .lang-switch {
+      position: fixed; top: 14px; right: 14px; z-index: 1000;
+      display: flex; gap: 4px;
+      background: rgba(13,43,94,.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 50px; padding: 4px;
+    }
+    .lang-switch button {
+      border: none; background: transparent; color: #fff;
+      font-size: .85rem; font-weight: 600;
+      padding: 5px 12px; border-radius: 50px; cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .lang-switch button.active { background: var(--gold); color: var(--primary); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--light) 100%);
+      color: #fff; padding: 80px 24px 60px; text-align: center;
+    }
+    .hero .app-icon {
+      width: 110px; height: 110px; border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35); margin-bottom: 24px;
+    }
+    .hero h1 { font-size: 2.4rem; font-weight: 700; }
+    .hero .sub { color: var(--gold-lt); font-weight: 600; font-size: 1.1rem; margin-top: 4px; }
+    .hero p.tagline { font-size: 1.12rem; opacity: .92; margin: 14px auto 32px; max-width: 640px; }
+
+    .btn-download {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--gold); color: var(--primary);
+      font-weight: 700; font-size: 1.1rem;
+      padding: 14px 32px; border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-download:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.3); color: var(--primary); }
+    .btn-download i { font-size: 1.5rem; }
+
+    .badge-play { height: 58px; margin-top: 16px; display: block; margin-inline: auto; }
+
+    .lang-pills { margin-top: 22px; }
+    .lang-pill {
+      display: inline-block; background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.35);
+      color: #fff; font-size: .9rem; font-weight: 600;
+      padding: 6px 16px; border-radius: 50px; margin: 4px;
+    }
+
+    .section-title { font-size: 1.6rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .section-sub { color: #666; margin-bottom: 32px; }
+
+    .feature-card {
+      background: #fff; border-radius: 16px;
+      padding: 28px 20px; text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07); height: 100%;
+      transition: transform .15s;
+    }
+    .feature-card:hover { transform: translateY(-4px); }
+    .feature-card .icon { font-size: 2.6rem; color: var(--light); margin-bottom: 14px; display: block; }
+    .feature-card h5 { font-weight: 700; margin-bottom: 8px; color: var(--primary); }
+    .feature-card p  { font-size: .92rem; color: #555; line-height: 1.6; margin-bottom: 0; }
+
+    .shots { display: flex; gap: 16px; overflow-x: auto; padding: 8px 4px 20px; scroll-snap-type: x mandatory; }
+    .shots img {
+      height: 460px; border-radius: 18px; flex: 0 0 auto; scroll-snap-align: center;
+      box-shadow: 0 6px 24px rgba(13,43,94,.25);
+    }
+    @media (max-width: 576px) { .shots img { height: 380px; } }
+
+    .highlight-strip {
+      background: linear-gradient(135deg, #fbefc7, #fff);
+      border-left: 5px solid var(--gold);
+      border-radius: 12px; padding: 24px 28px;
+    }
+    .highlight-strip h4 { font-weight: 700; color: var(--primary); }
+    .highlight-strip p  { color: #444; margin-bottom: 0; }
+
+    .step-num {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--primary); color: var(--gold-lt);
+      font-weight: 700; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .whatsnew {
+      background: #fff; border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07); padding: 28px 32px;
+    }
+    .whatsnew .ver-badge {
+      display: inline-block; background: var(--primary); color: var(--gold-lt);
+      font-weight: 700; font-size: .85rem;
+      padding: 4px 14px; border-radius: 50px; margin-bottom: 16px;
+    }
+    .whatsnew ul { list-style: none; padding-left: 0; margin-bottom: 0; }
+    .whatsnew li {
+      padding: 8px 0 8px 30px; position: relative;
+      color: #444; border-bottom: 1px solid #f0f0f0;
+    }
+    .whatsnew li:last-child { border-bottom: none; }
+    .whatsnew li::before { content: "\F26B"; font-family: "bootstrap-icons"; position: absolute; left: 0; color: var(--gold); }
+
+    .disclaimer {
+      background: #fff; border-radius: 16px; border: 1px solid #f1d27a;
+      padding: 22px 26px; color: #555; line-height: 1.8;
+    }
+    .disclaimer a { color: var(--light); }
+
+    footer { background: #0a1d40; color: #aab4c8; padding: 40px 24px; text-align: center; }
+    footer a { color: var(--gold-lt); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div class="lang-switch" id="langSwitch">
+  <button data-lang="gu">ગુજ</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<!-- ══ HERO ═══════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <img class="app-icon" src="icon.png" alt="Gujarat Police Taiyari" />
+  <h1 data-i18n="app_name">ગુજરાત પોલીસ તૈયારી</h1>
+  <div class="sub">LRD • PSI</div>
+  <p class="tagline" data-i18n="tagline">લોકરક્ષક અને PSI ભરતીની શારીરિક કસોટી અને લેખિત પરીક્ષા — બંનેની તૈયારી એક જ મફત એપમાં.</p>
+  <a class="btn-download" href="https://play.google.com/store/apps/details?id=com.gujratpolice.taiyari" target="_blank">
+    <i class="bi bi-google-play"></i>
+    <span data-i18n="btn_download">Google Play પર મફત ડાઉનલોડ કરો</span>
+  </a>
+  <div class="mt-3" style="opacity:.85; font-size:.92rem;" data-i18n="free_android">✅ મફત ડાઉનલોડ &nbsp;·&nbsp; 📱 Android</div>
+  <div class="lang-pills">
+    <span class="lang-pill">ગુજરાતી</span>
+    <span class="lang-pill">English</span>
+  </div>
+</section>
+
+<!-- ══ WHAT IS IT ═════════════════════════════════════════════════════════ -->
+<section class="py-5">
+  <div class="container" style="max-width:760px;">
+    <div class="text-center">
+      <div class="section-title" data-i18n="whatis_title">ગુજરાત પોલીસ તૈયારી શું છે?</div>
+    </div>
+    <p class="text-muted text-center" style="line-height:1.9; font-size:1.05rem;" data-i18n="whatis_body">
+      પોલીસ ભરતીમાં પાસ થવા માટે <strong>દોડ</strong> અને <strong>લેખિત પરીક્ષા</strong> બંને જરૂરી છે. આ એપ તમારા જેન્ડર, લેવલ અને ટેસ્ટ તારીખ મુજબ <strong>દોડનો પ્લાન</strong> બનાવે છે, <strong>જૂના પ્રશ્નપત્રો</strong> સત્તાવાર જવાબો સાથે આપે છે, મોક ટેસ્ટ લે છે, અને <strong>રોજનું ટાઇમટેબલ</strong> તથા <strong>ડાયેટ પ્લાન</strong> આપે છે — બધું એક જ જગ્યાએ.
+    </p>
+  </div>
+</section>
+
+<!-- ══ SCREENSHOTS ════════════════════════════════════════════════════════ -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-3">
+      <div class="section-title" data-i18n="shots_title">એપની ઝલક</div>
+      <p class="section-sub mb-2" data-i18n="shots_sub">બાજુમાં સ્ક્રોલ કરીને બધી સ્ક્રીન જુઓ</p>
+    </div>
+    <div class="shots">
+      <img src="screenshots/01_home.jpg" alt="Home" loading="lazy" />
+      <img src="screenshots/02_exam.jpg" alt="Mock test" loading="lazy" />
+      <img src="screenshots/03_result.jpg" alt="Result" loading="lazy" />
+      <img src="screenshots/04_paper.jpg" alt="Previous paper with answers" loading="lazy" />
+      <img src="screenshots/05_training.jpg" alt="12-week running plan" loading="lazy" />
+      <img src="screenshots/06_progress.jpg" alt="Progress" loading="lazy" />
+      <img src="screenshots/07_timetable.jpg" alt="Daily timetable" loading="lazy" />
+      <img src="screenshots/08_diet.jpg" alt="Weekly diet plan" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW TO DOWNLOAD ════════════════════════════════════════════════════ -->
+<section class="py-5 bg-light">
+  <div class="container" style="max-width:700px;">
+    <div class="text-center mb-4">
+      <div class="section-title" data-i18n="howto_title">કેવી રીતે ડાઉનલોડ કરવું</div>
+      <p class="section-sub" data-i18n="howto_sub">3 સ્ટેપમાં Android ફોન પર ઇન્સ્ટોલ કરો</p>
+    </div>
+    <div class="d-flex flex-column gap-3">
+      <div class="d-flex align-items-start gap-3 bg-white rounded-4 p-3 shadow-sm">
+        <div class="step-num">1</div>
+        <div><strong data-i18n="step1_t">નીચેના બટન પર ટૅપ કરો</strong>
+          <p class="mb-0 text-muted" style="font-size:.92rem;" data-i18n="step1_d">"Google Play પર મફત ડાઉનલોડ" પર ક્લિક કરો — Play Store ખુલશે.</p></div>
+      </div>
+      <div class="d-flex align-items-start gap-3 bg-white rounded-4 p-3 shadow-sm">
+        <div class="step-num">2</div>
+        <div><strong data-i18n="step2_t">"Install" ટૅપ કરો</strong>
+          <p class="mb-0 text-muted" style="font-size:.92rem;" data-i18n="step2_d">એપ મફત છે. Install ટૅપ કરો અને ડાઉનલોડ થવા દો.</p></div>
+      </div>
+      <div class="d-flex align-items-start gap-3 bg-white rounded-4 p-3 shadow-sm">
+        <div class="step-num">3</div>
+        <div><strong data-i18n="step3_t">એપ ખોલો અને તૈયારી શરૂ કરો!</strong>
+          <p class="mb-0 text-muted" style="font-size:.92rem;" data-i18n="step3_d">ભાષા પસંદ કરો, તમારી પ્રોફાઇલ અને ટેસ્ટ તારીખ ભરો — તમારો પ્લાન તૈયાર.</p></div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="https://play.google.com/store/apps/details?id=com.gujratpolice.taiyari" target="_blank">
+        <img class="badge-play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ═══════════════════════════════════════════════════════════ -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-title" data-i18n="features_title">મુખ્ય ફીચર્સ</div>
+      <p class="section-sub" data-i18n="features_sub">ભરતીમાં પાસ થવા માટે જોઈતું બધું</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4"><div class="feature-card"><i class="bi bi-calendar-week icon"></i><h5 data-i18n="f1_t">12 અઠવાડિયાનો દોડ પ્લાન</h5><p data-i18n="f1_d">તમારા જેન્ડર, લેવલ અને ટેસ્ટ તારીખ મુજબ — બેઝ, બિલ્ડ, સ્પીડ અને ટેપર તબક્કા.</p></div></div>
+      <div class="col-6 col-md-4"><div class="feature-card"><i class="bi bi-stopwatch icon"></i><h5 data-i18n="f2_t">રન ટાઇમર</h5><p data-i18n="f2_d">મેદાન પર લેપ ગણો અથવા રસ્તા પર GPS થી અંતર માપો. અવાજથી સમય જણાવે.</p></div></div>
+      <div class="col-6 col-md-4"><div class="feature-card"><i class="bi bi-journal-text icon"></i><h5 data-i18n="f3_t">જૂના પ્રશ્નપત્રો</h5><p data-i18n="f3_d">લોકરક્ષકના 2015 થી 2026 ના પ્રશ્નપત્રો સત્તાવાર આન્સર કી સાથે.</p></div></div>
+      <div class="col-6 col-md-4"><div class="feature-card"><i class="bi bi-ui-checks icon"></i><h5 data-i18n="f4_t">મોક ટેસ્ટ</h5><p data-i18n="f4_d">પ્રશ્નોની સંખ્યા પસંદ કરો, ટાઇમર સાથે ટેસ્ટ આપો, નેગેટિવ માર્કિંગ સાથે તરત પરિણામ.</p></div></div>
+      <div class="col-6 col-md-4"><div class="feature-card"><i class="bi bi-clock-history icon"></i><h5 data-i18n="f5_t">રોજનું ટાઇમટેબલ</h5><p data-i18n="f5_d">ટ્રેનિંગ, વાંચનના કલાકો, ભોજન અને ફ્રી સમય સાથે આખા દિવસનું આયોજન.</p></div></div>
+      <div class="col-6 col-md-4"><div class="feature-card"><i class="bi bi-egg-fried icon"></i><h5 data-i18n="f6_t">ડાયેટ પ્લાન</h5><p data-i18n="f6_d">વેજ / ઈંડાં / નોન-વેજ / જૈન — અઠવાડિયાનો પ્લાન, ખરીદી યાદી અને "આજે રાત્રે તૈયારી".</p></div></div>
+      <div class="col-6 col-md-4"><div class="feature-card"><i class="bi bi-person-arms-up icon"></i><h5 data-i18n="f7_t">કસરત માર્ગદર્શન</h5><p data-i18n="f7_d">દરેક કસરત એનિમેશન સાથે — સ્ક્વોટ, લંજ, પુશ-અપ, પ્લેન્ક અને વધુ.</p></div></div>
+      <div class="col-6 col-md-4"><div class="feature-card"><i class="bi bi-graph-up-arrow icon"></i><h5 data-i18n="f8_t">પ્રગતિ અને યોગ્યતા</h5><p data-i18n="f8_d">5 કિમી સમય, વજન, સ્ટ્રીક અને ઊંચાઈ-છાતીના ધોરણોની તપાસ.</p></div></div>
+      <div class="col-6 col-md-4"><div class="feature-card"><i class="bi bi-cloud-arrow-up icon"></i><h5 data-i18n="f9_t">Google Drive બેકઅપ</h5><p data-i18n="f9_d">રોજ આપમેળે બેકઅપ. નવા ફોન પર એક ટૅપમાં બધો ડેટા પાછો.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HIGHLIGHT ══════════════════════════════════════════════════════════ -->
+<section class="py-4 bg-light">
+  <div class="container" style="max-width:720px;">
+    <div class="highlight-strip">
+      <h4><i class="bi bi-trophy-fill me-2" style="color:var(--gold)"></i><span data-i18n="hl_title">અસલી પરીક્ષા જેવો મોક ટેસ્ટ</span></h4>
+      <p class="mt-2" data-i18n="hl_body">અસલી પ્રશ્નો, ટાઇમર અને <strong>−0.25 નેગેટિવ માર્કિંગ</strong> — પરીક્ષા પહેલાં જ તમારું સ્તર જાણો અને ભૂલો સુધારો.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WORKS FOR ══════════════════════════════════════════════════════════ -->
+<section class="py-5">
+  <div class="container" style="max-width:760px;">
+    <div class="text-center mb-4">
+      <div class="section-title" data-i18n="worksfor_title">કોના માટે છે</div>
+      <p class="section-sub" data-i18n="worksfor_sub">ગુજરાત પોલીસ ભરતીની તૈયારી કરતા દરેક ઉમેદવાર માટે</p>
+    </div>
+    <div class="row g-3 text-center">
+      <div class="col-md-4"><div class="bg-white rounded-4 p-4 shadow-sm h-100"><i class="bi bi-shield-check" style="font-size:2rem; color:var(--light)"></i><p class="mt-2 mb-0 fw-semibold" data-i18n="wf1">લોકરક્ષક (LRD) / કોન્સ્ટેબલ ઉમેદવારો</p></div></div>
+      <div class="col-md-4"><div class="bg-white rounded-4 p-4 shadow-sm h-100"><i class="bi bi-star" style="font-size:2rem; color:var(--light)"></i><p class="mt-2 mb-0 fw-semibold" data-i18n="wf2">PSI ઉમેદવારો</p></div></div>
+      <div class="col-md-4"><div class="bg-white rounded-4 p-4 shadow-sm h-100"><i class="bi bi-gender-ambiguous" style="font-size:2rem; color:var(--light)"></i><p class="mt-2 mb-0 fw-semibold" data-i18n="wf3">પુરુષ, મહિલા અને માજી સૈનિક — દરેક માટે અલગ ધોરણ</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHAT'S NEW — v1.0 ══════════════════════════════════════════════════ -->
+<section class="py-5 bg-light">
+  <div class="container" style="max-width:700px;">
+    <div class="text-center mb-4">
+      <div class="section-title" data-i18n="whatsnew_title">નવું શું છે</div>
+      <p class="section-sub" data-i18n="whatsnew_sub">પહેલું વર્ઝન</p>
+    </div>
+    <div class="whatsnew">
+      <span class="ver-badge">Gujarat Police Taiyari — v1.0</span>
+      <ul>
+        <li data-i18n="wn1">12 અઠવાડિયાનો દોડ પ્લાન અને રન ટાઇમર (મેદાન / GPS)</li>
+        <li data-i18n="wn2">લોકરક્ષકના જૂના પ્રશ્નપત્રો + મોક ટેસ્ટ</li>
+        <li data-i18n="wn3">રોજનું ટાઇમટેબલ અને અઠવાડિયાનો ડાયેટ પ્લાન</li>
+        <li data-i18n="wn4">એનિમેશન સાથે કસરત માર્ગદર્શન</li>
+        <li data-i18n="wn5">Google Drive બેકઅપ અને રીસ્ટોર</li>
+        <li data-i18n="wn6">ગુજરાતી અને અંગ્રેજી</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DISCLAIMER ═════════════════════════════════════════════════════════ -->
+<section class="py-5">
+  <div class="container" style="max-width:760px;">
+    <div class="disclaimer">
+      <strong><i class="bi bi-exclamation-triangle-fill me-1" style="color:var(--gold)"></i> <span data-i18n="disc_title">સૂચના</span></strong>
+      <p class="mb-0 mt-2" data-i18n="disc_body">આ <strong>ગુજરાત પોલીસ, ગુજરાત પોલીસ ભરતી બોર્ડ (GPRB) કે ગુજરાત સરકારની સત્તાવાર એપ નથી</strong>. આ એક સ્વતંત્ર તૈયારી એપ છે. જૂના પ્રશ્નપત્રો અને નિયમો જાહેર સત્તાવાર સ્રોતો પરથી લીધા છે. તાજા નિયમો અને જાહેરાત માટે હંમેશા <a href="https://gprb.gujarat.gov.in" target="_blank">gprb.gujarat.gov.in</a> અને <a href="https://ojas.gujarat.gov.in" target="_blank">ojas.gujarat.gov.in</a> જુઓ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══════════════════════════════════════════════════════════════ -->
+<section class="py-5 bg-light">
+  <div class="container" style="max-width:700px;">
+    <div class="section-title text-center" data-i18n="about_title">અમારા વિશે</div>
+    <p class="section-sub text-center" data-i18n="about_sub">MonajiInfoTech દ્વારા પ્રેમથી બનાવેલ</p>
+    <div class="bg-white rounded-4 p-4 shadow-sm text-muted" style="line-height:1.8;" data-i18n="about_body">
+      ગુજરાત પોલીસ તૈયારી <strong>MonajiInfoTech</strong> દ્વારા વિકસાવાઈ છે. દરેક ઉમેદવારને — ગામડાનો હોય કે શહેરનો — મફતમાં યોગ્ય દોડ પ્લાન, અસલી પ્રશ્નપત્રો અને રોજનું આયોજન આપવું એ અમારો ધ્યેય છે, જેથી કોચિંગ વગર પણ તે ભરતીમાં પાસ થઈ શકે. જય હિન્દ! 🇮🇳
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p style="font-size:1.1rem; font-weight:600; color:#fff; margin-bottom:12px;" data-i18n="app_name">ગુજરાત પોલીસ તૈયારી</p>
+  <p><a href="mailto:monajiinfotech@gmail.com"><i class="bi bi-envelope"></i> monajiinfotech@gmail.com</a></p>
+  <p class="mt-2">
+    <a href="privacy-policy.html" target="_blank" data-i18n="footer_privacy">પ્રાઇવસી પૉલિસી</a>
+    &nbsp;|&nbsp;
+    <a href="https://play.google.com/store/apps/details?id=com.gujratpolice.taiyari" target="_blank">Google Play</a>
+  </p>
+  <p class="mt-3" style="font-size:.8rem;">&copy; 2026 MonajiInfoTech. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const translations = {
+    gu: {
+      app_name: "ગુજરાત પોલીસ તૈયારી",
+      tagline: "લોકરક્ષક અને PSI ભરતીની શારીરિક કસોટી અને લેખિત પરીક્ષા — બંનેની તૈયારી એક જ મફત એપમાં.",
+      btn_download: "Google Play પર મફત ડાઉનલોડ કરો",
+      free_android: "✅ મફત ડાઉનલોડ &nbsp;·&nbsp; 📱 Android",
+      whatis_title: "ગુજરાત પોલીસ તૈયારી શું છે?",
+      whatis_body: "પોલીસ ભરતીમાં પાસ થવા માટે <strong>દોડ</strong> અને <strong>લેખિત પરીક્ષા</strong> બંને જરૂરી છે. આ એપ તમારા જેન્ડર, લેવલ અને ટેસ્ટ તારીખ મુજબ <strong>દોડનો પ્લાન</strong> બનાવે છે, <strong>જૂના પ્રશ્નપત્રો</strong> સત્તાવાર જવાબો સાથે આપે છે, મોક ટેસ્ટ લે છે, અને <strong>રોજનું ટાઇમટેબલ</strong> તથા <strong>ડાયેટ પ્લાન</strong> આપે છે — બધું એક જ જગ્યાએ.",
+      shots_title: "એપની ઝલક", shots_sub: "બાજુમાં સ્ક્રોલ કરીને બધી સ્ક્રીન જુઓ",
+      howto_title: "કેવી રીતે ડાઉનલોડ કરવું", howto_sub: "3 સ્ટેપમાં Android ફોન પર ઇન્સ્ટોલ કરો",
+      step1_t: "નીચેના બટન પર ટૅપ કરો", step1_d: "\"Google Play પર મફત ડાઉનલોડ\" પર ક્લિક કરો — Play Store ખુલશે.",
+      step2_t: "\"Install\" ટૅપ કરો", step2_d: "એપ મફત છે. Install ટૅપ કરો અને ડાઉનલોડ થવા દો.",
+      step3_t: "એપ ખોલો અને તૈયારી શરૂ કરો!", step3_d: "ભાષા પસંદ કરો, તમારી પ્રોફાઇલ અને ટેસ્ટ તારીખ ભરો — તમારો પ્લાન તૈયાર.",
+      features_title: "મુખ્ય ફીચર્સ", features_sub: "ભરતીમાં પાસ થવા માટે જોઈતું બધું",
+      f1_t: "12 અઠવાડિયાનો દોડ પ્લાન", f1_d: "તમારા જેન્ડર, લેવલ અને ટેસ્ટ તારીખ મુજબ — બેઝ, બિલ્ડ, સ્પીડ અને ટેપર તબક્કા.",
+      f2_t: "રન ટાઇમર", f2_d: "મેદાન પર લેપ ગણો અથવા રસ્તા પર GPS થી અંતર માપો. અવાજથી સમય જણાવે.",
+      f3_t: "જૂના પ્રશ્નપત્રો", f3_d: "લોકરક્ષકના 2015 થી 2026 ના પ્રશ્નપત્રો સત્તાવાર આન્સર કી સાથે.",
+      f4_t: "મોક ટેસ્ટ", f4_d: "પ્રશ્નોની સંખ્યા પસંદ કરો, ટાઇમર સાથે ટેસ્ટ આપો, નેગેટિવ માર્કિંગ સાથે તરત પરિણામ.",
+      f5_t: "રોજનું ટાઇમટેબલ", f5_d: "ટ્રેનિંગ, વાંચનના કલાકો, ભોજન અને ફ્રી સમય સાથે આખા દિવસનું આયોજન.",
+      f6_t: "ડાયેટ પ્લાન", f6_d: "વેજ / ઈંડાં / નોન-વેજ / જૈન — અઠવાડિયાનો પ્લાન, ખરીદી યાદી અને \"આજે રાત્રે તૈયારી\".",
+      f7_t: "કસરત માર્ગદર્શન", f7_d: "દરેક કસરત એનિમેશન સાથે — સ્ક્વોટ, લંજ, પુશ-અપ, પ્લેન્ક અને વધુ.",
+      f8_t: "પ્રગતિ અને યોગ્યતા", f8_d: "5 કિમી સમય, વજન, સ્ટ્રીક અને ઊંચાઈ-છાતીના ધોરણોની તપાસ.",
+      f9_t: "Google Drive બેકઅપ", f9_d: "રોજ આપમેળે બેકઅપ. નવા ફોન પર એક ટૅપમાં બધો ડેટા પાછો.",
+      hl_title: "અસલી પરીક્ષા જેવો મોક ટેસ્ટ",
+      hl_body: "અસલી પ્રશ્નો, ટાઇમર અને <strong>−0.25 નેગેટિવ માર્કિંગ</strong> — પરીક્ષા પહેલાં જ તમારું સ્તર જાણો અને ભૂલો સુધારો.",
+      worksfor_title: "કોના માટે છે", worksfor_sub: "ગુજરાત પોલીસ ભરતીની તૈયારી કરતા દરેક ઉમેદવાર માટે",
+      wf1: "લોકરક્ષક (LRD) / કોન્સ્ટેબલ ઉમેદવારો", wf2: "PSI ઉમેદવારો", wf3: "પુરુષ, મહિલા અને માજી સૈનિક — દરેક માટે અલગ ધોરણ",
+      whatsnew_title: "નવું શું છે", whatsnew_sub: "પહેલું વર્ઝન",
+      wn1: "12 અઠવાડિયાનો દોડ પ્લાન અને રન ટાઇમર (મેદાન / GPS)",
+      wn2: "લોકરક્ષકના જૂના પ્રશ્નપત્રો + મોક ટેસ્ટ",
+      wn3: "રોજનું ટાઇમટેબલ અને અઠવાડિયાનો ડાયેટ પ્લાન",
+      wn4: "એનિમેશન સાથે કસરત માર્ગદર્શન",
+      wn5: "Google Drive બેકઅપ અને રીસ્ટોર",
+      wn6: "ગુજરાતી અને અંગ્રેજી",
+      disc_title: "સૂચના",
+      disc_body: "આ <strong>ગુજરાત પોલીસ, ગુજરાત પોલીસ ભરતી બોર્ડ (GPRB) કે ગુજરાત સરકારની સત્તાવાર એપ નથી</strong>. આ એક સ્વતંત્ર તૈયારી એપ છે. જૂના પ્રશ્નપત્રો અને નિયમો જાહેર સત્તાવાર સ્રોતો પરથી લીધા છે. તાજા નિયમો અને જાહેરાત માટે હંમેશા <a href=\"https://gprb.gujarat.gov.in\" target=\"_blank\">gprb.gujarat.gov.in</a> અને <a href=\"https://ojas.gujarat.gov.in\" target=\"_blank\">ojas.gujarat.gov.in</a> જુઓ.",
+      about_title: "અમારા વિશે", about_sub: "MonajiInfoTech દ્વારા પ્રેમથી બનાવેલ",
+      about_body: "ગુજરાત પોલીસ તૈયારી <strong>MonajiInfoTech</strong> દ્વારા વિકસાવાઈ છે. દરેક ઉમેદવારને — ગામડાનો હોય કે શહેરનો — મફતમાં યોગ્ય દોડ પ્લાન, અસલી પ્રશ્નપત્રો અને રોજનું આયોજન આપવું એ અમારો ધ્યેય છે, જેથી કોચિંગ વગર પણ તે ભરતીમાં પાસ થઈ શકે. જય હિન્દ! 🇮🇳",
+      footer_privacy: "પ્રાઇવસી પૉલિસી"
+    },
+    en: {
+      app_name: "Gujarat Police Taiyari",
+      tagline: "Prepare for both the physical test and the written exam of Lokrakshak (LRD) and PSI recruitment — in one free app.",
+      btn_download: "Download Free on Google Play",
+      free_android: "✅ Free to download &nbsp;·&nbsp; 📱 Android",
+      whatis_title: "What is Gujarat Police Taiyari?",
+      whatis_body: "To clear police recruitment you need to pass both the <strong>running test</strong> and the <strong>written exam</strong>. This app builds a <strong>running plan</strong> for your gender, level and test date, gives you <strong>previous question papers</strong> with official answers, runs mock tests, and plans your <strong>daily timetable</strong> and <strong>diet</strong> — all in one place.",
+      shots_title: "App Preview", shots_sub: "Scroll sideways to see all screens",
+      howto_title: "How to Download", howto_sub: "Install on your Android phone in 3 easy steps",
+      step1_t: "Tap the button below", step1_d: "Click \"Download Free on Google Play\" — it will open the Play Store.",
+      step2_t: "Tap \"Install\"", step2_d: "The app is free. Just tap Install and wait for it to download.",
+      step3_t: "Open the app & start preparing!", step3_d: "Choose your language, fill in your profile and test date — your plan is ready.",
+      features_title: "Key Features", features_sub: "Everything you need to clear the recruitment",
+      f1_t: "12-Week Running Plan", f1_d: "Made for your gender, level and test date — Base, Build, Speed and Taper phases.",
+      f2_t: "Run Timer", f2_d: "Count ground laps or measure road distance with GPS. Voice announcements of your time.",
+      f3_t: "Previous Papers", f3_d: "Lokrakshak question papers from 2015 to 2026 with official answer keys.",
+      f4_t: "Mock Tests", f4_d: "Choose the number of questions, take a timed test and get an instant result with negative marking.",
+      f5_t: "Daily Timetable", f5_d: "A full-day plan with training, reading hours, meals and free time.",
+      f6_t: "Diet Plan", f6_d: "Veg / egg / non-veg / Jain — weekly plan, shopping list and \"prepare tonight\" tips.",
+      f7_t: "Exercise Guide", f7_d: "Every exercise with an animation — squats, lunges, push-ups, plank and more.",
+      f8_t: "Progress & Eligibility", f8_d: "5 km time, weight, streak and height / chest standard checks.",
+      f9_t: "Google Drive Backup", f9_d: "Automatic daily backup. Restore everything on a new phone in one tap.",
+      hl_title: "Mock Tests Like the Real Exam",
+      hl_body: "Real questions, a timer and <strong>−0.25 negative marking</strong> — know your level before the exam and fix your mistakes.",
+      worksfor_title: "Who It's For", worksfor_sub: "Every candidate preparing for Gujarat Police recruitment",
+      wf1: "Lokrakshak (LRD) / Constable candidates", wf2: "PSI candidates", wf3: "Male, female and ex-serviceman — separate standards for each",
+      whatsnew_title: "What's New", whatsnew_sub: "First release",
+      wn1: "12-week running plan and run timer (ground / GPS)",
+      wn2: "Previous Lokrakshak papers + mock tests",
+      wn3: "Daily timetable and weekly diet plan",
+      wn4: "Animated exercise guide",
+      wn5: "Google Drive backup & restore",
+      wn6: "Gujarati and English",
+      disc_title: "Disclaimer",
+      disc_body: "This is <strong>NOT an official app of Gujarat Police, the Gujarat Police Recruitment Board (GPRB) or the Government of Gujarat</strong>. It is an independent preparation app. Previous papers and rules are taken from publicly available official sources. Always check the latest rules and notifications on <a href=\"https://gprb.gujarat.gov.in\" target=\"_blank\">gprb.gujarat.gov.in</a> and <a href=\"https://ojas.gujarat.gov.in\" target=\"_blank\">ojas.gujarat.gov.in</a>.",
+      about_title: "About", about_sub: "Made with love by MonajiInfoTech",
+      about_body: "Gujarat Police Taiyari is developed by <strong>MonajiInfoTech</strong>. Our goal is to give every candidate — from a village or a city — a proper running plan, real question papers and a daily routine for free, so they can clear the recruitment even without coaching. Jai Hind! 🇮🇳",
+      footer_privacy: "Privacy Policy"
+    }
+  };
+
+  function setLang(lang) {
+    const dict = translations[lang] || translations.gu;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.documentElement.lang = lang;
+    document.title = lang === 'en' ? 'Gujarat Police Taiyari — LRD & PSI Preparation App' : 'ગુજરાત પોલીસ તૈયારી — LRD અને PSI તૈયારી એપ';
+    document.querySelectorAll('#langSwitch button').forEach(b =>
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+    try { localStorage.setItem('taiyari_lang', lang); } catch(e) {}
+  }
+
+  document.querySelectorAll('#langSwitch button').forEach(btn =>
+    btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang'))));
+
+  let saved = 'gu';
+  try { saved = localStorage.getItem('taiyari_lang') || 'gu'; } catch(e) {}
+  setLang(saved);
+</script>
+</body>
+</html>
